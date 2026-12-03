@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wish You Knew Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <form class="login" id="login" hidden autocomplete="on">
+    <h2>Admin login</h2>
+    <p class="hint">Use the email and password you made under Authentication in Supabase.</p>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input type="password" id="password" autocomplete="current-password" required></div>
+    <button class="send" id="loginbtn" type="submit">Log in</button>
+    <p class="errmsg" id="loginerr" role="alert"></p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="adminbar">
+      <h1>Review</h1>
+      <div class="who"><span id="whoami"></span><button class="linkbtn" id="refresh" type="button">Refresh</button><button class="linkbtn" id="logout" type="button">Log out</button></div>
+    </div>
+    <p class="hint">Messages that look risky wait in Needs review and stay off the wall until you approve them. You can hide anything later, and reply under any message (leave the box empty and press the button to remove a reply). Nothing can be deleted or edited.</p>
+
+    <div class="toolbar">
+      <div class="tabs" role="group" aria-label="Filter">
+        <button type="button" class="tab" data-f="pending" aria-pressed="true">Needs review<span class="n" id="n-pending">0</span></button>
+        <button type="button" class="tab" data-f="approved" aria-pressed="false">Live<span class="n" id="n-approved">0</span></button>
+        <button type="button" class="tab" data-f="hidden" aria-pressed="false">Hidden<span class="n" id="n-hidden">0</span></button>
+        <button type="button" class="tab" data-f="all" aria-pressed="false">All<span class="n" id="n-all">0</span></button>
+      </div>
+      <input type="search" id="q" placeholder="Search messages" aria-label="Search messages">
+    </div>
+    <p class="errmsg" id="err" role="alert"></p>
+    <div class="queue" id="queue"></div>
+  </div>
+
+  <p class="errmsg" id="setup" hidden>Add your Supabase details to config.js first.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

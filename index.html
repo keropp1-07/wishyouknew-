@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wish You Knew</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+    <div class="brand"><span class="strip" id="strip" aria-hidden="true"></span>Wish You Knew</div>
+    <div class="barbtns"><a class="coffee" id="coffee" href="#" target="_blank" rel="noopener noreferrer" hidden>&#9749; Buy me a coffee</a><button class="write" id="open" type="button">Write one</button></div>
+</div></header>
+<div class="page">
+
+  <section class="hero">
+    <h1>Wish You Knew</h1>
+    <div class="side">
+      <p class="lede">Things you wish they knew. Write it to someone, pick the color that feels like them, send a song, and leave it here.</p>
+      <input type="search" id="search" placeholder="Search a name, a word or a song" aria-label="Search messages">
+    </div>
+  </section>
+
+  <main>
+    <div class="wallhead">
+      <div class="tabs" role="group" aria-label="View">
+        <button type="button" class="tab" id="tabwall" aria-pressed="true">Wall</button>
+        <button type="button" class="tab" id="tabhist" aria-pressed="false">History</button>
+      </div>
+      <label class="mine"><input type="checkbox" id="mineonly"> Only mine</label>
+      <span class="count" id="count">Loading</span>
+    </div>
+    <div class="wall" id="wall"></div>
+    <div class="history" id="history" hidden></div>
+    <p class="note" id="modenote"></p>
+  </main>
+  <footer class="sitefoot"><a href="about.html">About</a><a href="terms.html">Terms and privacy</a></footer>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle" hidden>
+  <div class="panel">
+    <div class="panel-top">
+      <h2 id="sheettitle">Write one</h2>
+      <button class="close" id="close" type="button">Close</button>
+    </div>
+    <form id="form" autocomplete="off">
+      <div class="field">
+        <label for="to">To</label>
+        <input type="text" id="to" maxlength="40" placeholder="First name or initial">
+      </div>
+      <div class="field">
+        <label for="text">Message</label>
+        <textarea id="text" maxlength="500" placeholder="Say the thing you never said."></textarea>
+        <div class="meta"><span>Up to 500 characters</span><span id="counter">0 / 500</span></div>
+      </div>
+      <div class="field">
+        <span class="label" id="colorlabel">Color</span>
+        <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="colorlabel"></div>
+        <div class="custom"><input type="color" id="custom" value="#e8863a" aria-label="Pick any other color"><span class="hint">or pick any color</span></div>
+      </div>
+      <div class="songbox">
+        <span class="label">Send a song (optional)</span>
+        <div class="field">
+          <label for="songfind">Search a song or artist, or paste a link</label>
+          <input type="text" id="songfind" maxlength="300" placeholder="Start typing..." autocomplete="off">
+        </div>
+        <div class="results" id="songres" aria-live="polite"></div>
+        <div class="chosen" id="songchosen" hidden></div>
+        <div class="two">
+          <div class="field"><label for="songlink">Your own link (optional)</label><input type="url" id="songlink" maxlength="300" placeholder="https://"></div>
+          <div class="field"><label for="songtime">Play from</label><input type="text" id="songtime" maxlength="8" placeholder="1:42"></div>
+        </div>
+        <p class="hint">Picking a song fills in the title, artist and cover, and adds a 30 second preview. YouTube links start at the time you put in Play from.</p>
+      </div>
+      <button class="send" id="send" type="submit">Add to the wall</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="hint">Leave out last names, phone numbers and places. Messages that look risky are checked by a person before they show up. By posting you agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a>.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
